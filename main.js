@@ -138,6 +138,21 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false)
   if (slides.length < 2) index.hidden = true;
   requestAnimationFrame(() => show(0));
   restart();
+
+  // Tiefenwirkung: Bild scrollt langsamer als der Text (Parallax)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const hero = $('.hero');
+    let ticking = false;
+    const parallax = () => {
+      ticking = false;
+      const y = window.scrollY;
+      if (y > hero.offsetHeight) return;
+      wrap.style.transform = `translate3d(0, ${y * 0.35}px, 0)`;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(parallax); }
+    }, { passive: true });
+  }
 })();
 
 /* ---------- Flotte ---------- */

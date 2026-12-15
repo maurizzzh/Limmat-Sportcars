@@ -147,12 +147,34 @@ ol { padding: 0; list-style: none; }
   background: var(--bg); color: var(--text); overflow: hidden;
   padding: calc(var(--header-h) + 40px) 0 0;
 }
-.hero__slides, .hero__shade { position: absolute; inset: 0; }
+.hero__slides, .hero__shade, .hero__glare { position: absolute; inset: 0; }
+.hero__slides { will-change: transform; }
 .hero__slide {
   position: absolute; inset: 0; background-size: cover; background-position: 50% 62%;
-  opacity: 0; transform: scale(1.08); transition: opacity 1.4s var(--ease), transform 7s linear;
+  opacity: 0; transform-origin: 50% 72%; transition: opacity 1.4s var(--ease);
+  will-change: transform;
 }
-.hero__slide.is-active { opacity: 1; transform: scale(1); }
+/* langsame Kamerafahrt: Zoom auf die Autos mit leichtem Schwenk, endlos hin und zurück */
+.hero__slide.is-active { opacity: 1; animation: heroCamera 26s ease-in-out infinite alternate; }
+@keyframes heroCamera {
+  0%   { transform: scale(1.03) translate3d(0, 0, 0); }
+  35%  { transform: scale(1.06) translate3d(-1.2%, -0.4%, 0); }
+  70%  { transform: scale(1.1) translate3d(1%, -0.8%, 0); }
+  100% { transform: scale(1.13) translate3d(0.2%, -1.2%, 0); }
+}
+/* Lichtschimmer, der wie Sonnenlicht langsam über das Bild zieht */
+.hero__glare {
+  pointer-events: none; mix-blend-mode: screen; opacity: .9;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 236, 200, .16) 48%, rgba(255, 255, 255, .22) 50%, rgba(255, 236, 200, .16) 52%, transparent 62%);
+  background-size: 260% 100%; background-repeat: no-repeat;
+  animation: heroGlare 11s ease-in-out 1.5s infinite;
+}
+@keyframes heroGlare {
+  0%   { background-position: 130% 0; opacity: 0; }
+  12%  { opacity: .9; }
+  55%  { background-position: -30% 0; opacity: .9; }
+  65%, 100% { background-position: -30% 0; opacity: 0; }
+}
 .hero__shade {
   background:
     linear-gradient(90deg, rgba(11,11,12,.78) 0%, rgba(11,11,12,.42) 38%, rgba(11,11,12,0) 68%),
@@ -397,7 +419,9 @@ ol { padding: 0; list-style: none; }
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee__track { animation: none; }
-  .hero__slide { transition: opacity .6s; transform: none !important; }
+  .hero__slide, .hero__slide.is-active { transition: opacity .6s; animation: none !important; transform: none !important; }
+  .hero__glare { display: none; }
+  .hero__slides { transform: none !important; }
   html { scroll-behavior: auto; }
 }
 

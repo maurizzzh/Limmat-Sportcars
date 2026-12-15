@@ -55,6 +55,7 @@
   border: 1px solid rgba(190, 225, 255, .45); background: rgba(10, 20, 32, .55); backdrop-filter: blur(8px);
   font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-stretch: var(--wide); color: #e8f5ff;
 }
+.winter-badge { white-space: nowrap; }
 .winter-badge svg { width: 16px; height: 16px; color: var(--accent); animation: flakeSpin 9s linear infinite; }
 @keyframes flakeSpin { to { transform: rotate(360deg); } }
 
@@ -71,25 +72,34 @@
   font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent);
 }
 .winter-awd svg { width: 12px; height: 12px; }
+.winter .car { container-type: inline-size; }
 .car__badges {
   position: absolute; top: 14px; left: 14px; right: 14px; z-index: 1;
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px;
+  display: flex; flex-wrap: nowrap; justify-content: space-between; align-items: center; gap: .6em;
+  font-size: clamp(7px, 2.55cqw, 10.5px);   /* wächst mit der Kartenbreite → immer eine Linie */
 }
-.car__media .car__badges .tag, .car__media .car__badges .winter-awd { position: static; }
-.car__badges .tag { margin-left: auto; }
+/* beide Abzeichen gleich gross, immer auf einer Linie */
+.car__media .car__badges .tag, .car__media .car__badges .winter-awd {
+  position: static; flex: none; height: 2.7em; padding: 0 .9em; border-radius: 4px; display: inline-flex; align-items: center; gap: .5em;
+  font-size: 1em; font-weight: 700; letter-spacing: .1em; line-height: 1; white-space: nowrap; font-stretch: 112%;
+  background: rgba(8, 14, 22, .78); backdrop-filter: blur(6px);
+}
+.car__media .car__badges .tag { border: 1px solid var(--line-strong); color: var(--text); }
+.car__media .car__badges .winter-awd svg { width: 1.15em; height: 1.15em; }
 .info-panel .winter-awd { position: static; margin-left: 6px; vertical-align: middle; }
 a.winter-badge:hover { border-color: var(--accent); }
 
 /* ---------- Winteraktion: Preise ---------- */
 .was { margin-right: 8px; font-size: .78em; font-weight: 600; font-style: normal; color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255, 120, 110, .9); text-decoration-thickness: 2px; white-space: nowrap; }
 .car__deal {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; margin: 14px 0 0; padding: 10px 12px; border-radius: 8px;
-  background: rgba(169, 216, 255, .08); border: 1px solid rgba(169, 216, 255, .25); font-size: 13px; color: var(--text-2);
+  display: flex; align-items: center; flex-wrap: nowrap; gap: .8em; margin: 14px 0 0; padding: 0 1em; height: 4.2em;
+  border-radius: 8px; white-space: nowrap; font-size: clamp(7px, 2.55cqw, 10.5px);
+  background: rgba(169, 216, 255, .08); border: 1px solid rgba(169, 216, 255, .25); color: var(--text-2);
 }
-.car__deal span { display: inline-flex; align-items: center; gap: 5px; margin-right: auto; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent); }
-.car__deal span svg { width: 12px; height: 12px; }
-.car__deal .was { margin-right: 0; font-size: 13px; }
-.car__deal b { font-weight: 800; font-style: italic; font-stretch: var(--wide); color: var(--accent); }
+.car__deal span { display: inline-flex; align-items: center; gap: .5em; margin-right: auto; font-size: 1em; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-stretch: 112%; color: var(--accent); }
+.car__deal span svg { width: 1.2em; height: 1.2em; }
+.car__deal .was { margin: 0; font-size: 1.25em; }
+.car__deal b { font-size: 1.45em; font-weight: 800; font-style: italic; font-stretch: var(--wide); color: var(--accent); }
 .price-list button strong { display: inline-flex; align-items: baseline; }
 .price-list .was { font-size: 13px; }
 .deal-note { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; padding: 10px 12px; border-radius: 8px; background: rgba(169, 216, 255, .08); border: 1px solid rgba(169, 216, 255, .25); font-size: 13px; color: var(--text-2); }
@@ -131,9 +141,16 @@ a.winter-badge:hover { border-color: var(--accent); }
   .winter-list a { grid-template-columns: 64px 1fr auto; gap: 12px; }
   .winter-list img { width: 64px; height: 46px; }
   .winter-list strong { font-size: 13px; }
-  .winter-badge { font-size: 10px; }
+  .winter-badge { font-size: 9px; letter-spacing: .12em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
   .winter .hero__title .t-accent, .winter-badge svg { animation: none; }
 }
+@media (max-width: 360px) {
+  .winter-badge { font-size: 8px; letter-spacing: .08em; padding-right: 10px; }
+}
+
+/* Winteraktion-Zeile & Preis in jeder Karte unten ausrichten (gleiche Höhe in einer Reihe) */
+.winter .car__spec { margin-bottom: 14px; }
+.winter .car__deal { margin-top: auto; }

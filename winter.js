@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (onSale(car, '24h')) {
       const p = document.createElement('p');
       p.className = 'car__deal';
-      p.innerHTML = `<span>${FLAKE}Winteraktion</span> 24 h ${wasHTML(car, '24h')}<b>${chf(car.prices['24h'])}</b>`;
+      p.innerHTML = `<span>${FLAKE}Winteraktion · 24 h</span><s class="was">${car.regular['24h'].toLocaleString('de-CH').replace(/[’\u2019]/g, "'")}</s><b>${chf(car.prices['24h'])}</b>`;
       $('.car__foot', el).before(p);
     }
   });

@@ -1,0 +1,113 @@
+/* =========================================================
+   WINTER SPECIAL — vorübergehendes Design
+   Entfernen: in index.html und fahrzeug.html die Zeilen mit
+   winter.css und winter.js löschen (und diese zwei Dateien).
+   ========================================================= */
+:root.winter {
+  --bg: #080b10;
+  --bg-2: #0c1118;
+  --surface: #121821;
+  --surface-2: #19212c;
+  --line: rgba(180, 215, 255, .11);
+  --line-strong: rgba(180, 215, 255, .24);
+  --mute: rgba(225, 238, 255, .52);
+  --text-2: rgba(232, 242, 255, .76);
+
+  --accent: #a9d8ff;        /* Eisblau statt Gold */
+  --accent-dark: #7fb6e4;
+  --accent-ink: #06121c;
+  --ice: linear-gradient(135deg, #f4fbff 0%, #bfe3ff 45%, #8cc6f2 100%);
+}
+
+/* ---------- Schneefall ---------- */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; }
+
+/* ---------- Gold-Reste in Eisblau ---------- */
+.winter .btn--gold { background: var(--ice); color: var(--accent-ink); box-shadow: 0 10px 30px -12px rgba(140, 198, 242, .7); }
+.winter .btn--gold:hover { background: #e6f4ff; }
+.winter .car:hover { border-color: rgba(169, 216, 255, .55); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(169, 216, 255, .15); }
+.winter .field input:focus, .winter .field select:focus, .winter .field textarea:focus { box-shadow: 0 0 0 3px rgba(169, 216, 255, .25); }
+.winter .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9d8ff' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.winter .price-list button.is-active { background: rgba(169, 216, 255, .1); }
+.winter .gauge--hot .gauge__value { filter: drop-shadow(0 0 7px rgba(169, 216, 255, .7)); }
+.winter .footer { background: #05070b; }
+.winter ::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ---------- Hero: kühles Winterlicht ---------- */
+.winter .hero__shade::after {
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 70% at 50% -10%, rgba(190, 225, 255, .28), transparent 60%),
+    linear-gradient(180deg, rgba(40, 80, 130, .22), rgba(8, 11, 16, 0) 55%);
+  mix-blend-mode: screen;
+}
+.winter .hero__title .t-accent {
+  background: linear-gradient(100deg, #8cc6f2 0%, #f4fbff 30%, #a9d8ff 55%, #f4fbff 80%, #8cc6f2 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: iceShine 6s linear infinite;
+}
+@keyframes iceShine { to { background-position: -220% 0; } }
+
+.winter-badge {
+  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  margin-bottom: 18px; padding: 8px 14px 8px 10px; border-radius: 999px;
+  border: 1px solid rgba(190, 225, 255, .45); background: rgba(10, 20, 32, .55); backdrop-filter: blur(8px);
+  font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-stretch: var(--wide); color: #e8f5ff;
+}
+.winter-badge svg { width: 16px; height: 16px; color: var(--accent); animation: flakeSpin 9s linear infinite; }
+@keyframes flakeSpin { to { transform: rotate(360deg); } }
+
+/* ---------- Karten: Schneekante & Allrad-Hinweis ---------- */
+.winter .car { position: relative; }
+.winter .car::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; z-index: 2;
+  background: linear-gradient(90deg, transparent, rgba(235, 247, 255, .9), transparent);
+}
+.winter-awd {
+  position: absolute; left: 14px; top: 14px; z-index: 1;
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 4px;
+  background: rgba(8, 14, 22, .78); border: 1px solid rgba(169, 216, 255, .45); backdrop-filter: blur(6px);
+  font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent);
+}
+.winter-awd svg { width: 12px; height: 12px; }
+.info-panel .winter-awd { position: static; margin-left: 6px; vertical-align: middle; }
+
+/* ---------- Winter-Special-Sektion (Startseite) ---------- */
+.winter-special {
+  position: relative; overflow: hidden; padding: var(--section-y) 0;
+  background:
+    radial-gradient(70% 90% at 85% 0%, rgba(120, 175, 235, .18), transparent 60%),
+    radial-gradient(50% 70% at 0% 100%, rgba(120, 175, 235, .1), transparent 60%),
+    var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+.winter-special__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.winter-special__lead { margin-top: 18px; max-width: 520px; color: var(--text-2); font-size: 17px; }
+.winter-special__ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.winter-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.winter-list a {
+  display: grid; grid-template-columns: 84px 1fr auto; align-items: center; gap: 16px; padding: 10px 18px 10px 10px;
+  border: 1px solid var(--line-strong); border-radius: 12px; background: rgba(18, 24, 33, .7);
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.winter-list a:hover { border-color: var(--accent); transform: translateX(4px); }
+.winter-list img { width: 84px; height: 58px; object-fit: cover; border-radius: 8px; }
+.winter-list strong { display: block; font-size: 15px; font-weight: 800; font-stretch: 110%; text-transform: uppercase; }
+.winter-list span { display: block; margin-top: 3px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.winter-list em { font-style: italic; font-weight: 800; font-stretch: var(--wide); color: var(--accent); white-space: nowrap; }
+.winter-list__title { font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--mute); font-stretch: var(--wide); margin-bottom: 12px; }
+
+@media (max-width: 960px) {
+  .winter-special__grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .winter-list a { grid-template-columns: 64px 1fr auto; gap: 12px; }
+  .winter-list img { width: 64px; height: 46px; }
+  .winter-list strong { font-size: 13px; }
+  .winter-badge { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .winter .hero__title .t-accent, .winter-badge svg { animation: none; }
+}

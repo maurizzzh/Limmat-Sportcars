@@ -159,3 +159,7 @@ a.winter-badge:hover { border-color: var(--accent); }
 .deal-note--fleet { margin: 0 0 24px; display: inline-flex; }
 .calc__until { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 12px; color: var(--accent); }
 .calc__until svg { width: 13px; height: 13px; }
+/* Preisliste: Zeilen mit durchgestrichenem Preis immer einzeilig */
+.price-list button:has(.was) > span { white-space: nowrap; }
+@media (max-width: 720px) { .price-list .was { font-size: 12px; margin-right: 6px; } }
+@media (max-width: 400px) { .price-list .was { font-size: 11px; margin-right: 5px; } .price-list button { font-size: 14px; } }

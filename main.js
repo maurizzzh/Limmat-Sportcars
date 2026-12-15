@@ -76,11 +76,10 @@ const CARS = [
   },
 ];
 
+/* Titelbild Startseite. Mehrere Einträge = Diashow mit Nummern-Liste oben rechts.
+   Weitere Bilder vom Shop z.B.: { label: 'BMW M3', file: 'Design_ohne_Titel_19.png?v=1781165193' } */
 const HERO = [
-  { label: 'Lamborghini Huracán', file: 'Design_ohne_Titel_71.png?v=1708725659' },
-  { label: 'McLaren 570S', file: 'DSC5401_1.jpg?v=1763494949' },
-  { label: 'Lamborghini Urus', file: '11.png?v=1781184716' },
-  { label: 'BMW M3', file: 'Design_ohne_Titel_19.png?v=1781165193' },
+  { label: 'McLaren 570S & Lamborghini Huracán', src: 'assets/hero.jpg' },
 ];
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -116,7 +115,7 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false)
   HERO.forEach((s, i) => {
     const el = document.createElement('div');
     el.className = 'hero__slide';
-    el.style.backgroundImage = `url('${img(s.file, 2000)}')`;
+    el.style.backgroundImage = `url('${s.src || img(s.file, 2000)}')`;
     wrap.appendChild(el);
     const li = document.createElement('li');
     li.innerHTML = `<button type="button"><b>${String(i + 1).padStart(2, '0')}</b>${s.label}</button>`;
@@ -134,8 +133,9 @@ document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false)
   }
   function restart() {
     clearInterval(timer);
-    timer = setInterval(() => show((current + 1) % slides.length), 6000);
+    if (slides.length > 1) timer = setInterval(() => show((current + 1) % slides.length), 6000);
   }
+  if (slides.length < 2) index.hidden = true;
   requestAnimationFrame(() => show(0));
   restart();
 })();

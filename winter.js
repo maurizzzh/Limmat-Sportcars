@@ -7,7 +7,7 @@
    ========================================================= */
 
 /* ---------- Aktionspreise (aus den Instagram-Storys «Winteraktion») ----------
-   Nicht aufgeführt = normaler Preis (z. B. Audi RS3 und das Paket Mo–Fr). */
+   Nicht aufgeführt = normaler Preis (z. B. das Paket Mo–Fr). */
 const WINTER_PRICES = {
   huracan: { '3h': 450, '6h': 650, '12h': 1100, '24h': 1500, '48h': 2200 },
   urus:    { '3h': 450, '6h': 650, '12h': 1100, '24h': 1500, '48h': 2200 },
@@ -32,11 +32,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const FLAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3.6 10.6l3.6-.6-1.2-3.4M20.4 13.4l-3.6.6 1.2 3.4M3.6 13.4l3.6.6-1.2 3.4M20.4 10.6l-3.6-.6 1.2-3.4"/></svg>';
   const awd = (id) => typeof SPECS !== 'undefined' && SPECS[id] && SPECS[id].drive === 'Allrad';
   const byId = (id) => CARS.find((c) => c.id === id);
-  // Alle Fahrzeuge mit Winterrädern; Allrad zusätzlich erwähnen
+  // Alle Fahrzeuge winterfit; Allrad zusätzlich erwähnen
   const wheelBadge = (id) => {
     const b = document.createElement('span');
     b.className = 'winter-awd';
-    b.innerHTML = `${FLAKE}Winterräder${awd(id) ? ' · Allrad' : ''}`;
+    b.innerHTML = `${FLAKE}Winterfit${awd(id) ? ' · Allrad' : ''}`;
     return b;
   };
   const saleCars = CARS.filter((c) => WINTER_PRICES[c.id]);
@@ -47,7 +47,11 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- Fahrzeugkarten ---------- */
   $$('.car[data-id]').forEach((el) => {
     const car = byId(el.dataset.id);
-    $('.car__media', el).appendChild(wheelBadge(car.id));
+    // Winterfit links, Marke rechts — in einer Zeile, bei Platzmangel umbrechen
+    const bar = document.createElement('div');
+    bar.className = 'car__badges';
+    bar.append(wheelBadge(car.id), $('.tag', el));
+    $('.car__media', el).prepend(bar);
     if (onSale(car, '24h')) {
       const p = document.createElement('p');
       p.className = 'car__deal';
@@ -69,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const track = $('.marquee__track');
     if (track) {
       const half = track.children.length / 2;
-      const extra = ['❄ Winteraktion', `Bis ${maxOff} % günstiger`, 'Alle mit Winterrädern', 'Gutscheine zu Weihnachten'];
+      const extra = ['❄ Winteraktion', `Bis ${maxOff} % günstiger`, 'Alle Fahrzeuge winterfit', 'Gutscheine zu Weihnachten'];
       [half, 0].forEach((pos) => {
         extra.slice().reverse().forEach((t) => {
           const s = document.createElement('span');
@@ -89,7 +93,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div>
           <p class="eyebrow">Winteraktion</p>
           <h2 class="h2"><span class="t-light">Sportwagen zum</span> <span class="t-bold"><em>Winterpreis.</em></span></h2>
-          <p class="winter-special__lead">Diesen Winter fährst du ${saleCars.length} unserer Fahrzeuge bis zu ${maxOff} % günstiger — für 3, 6, 12, 24 oder 48 Stunden. Alle Fahrzeuge fahren auf Winterrädern, wie immer ohne Kaution und ohne Kilometerbegrenzung.</p>
+          <p class="winter-special__lead">Diesen Winter fährst du ${saleCars.length} unserer Fahrzeuge bis zu ${maxOff} % günstiger — für 3, 6, 12, 24 oder 48 Stunden. Alle Fahrzeuge sind winterfit, wie immer ohne Kaution und ohne Kilometerbegrenzung.</p>
           <div class="winter-special__ctas">
             <a href="#flotte" class="btn btn--gold">Aktionsfahrzeug wählen</a>
             <a href="#gutschein" class="btn btn--ghost">Gutschein verschenken</a>

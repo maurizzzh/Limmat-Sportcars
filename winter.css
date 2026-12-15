@@ -71,6 +71,12 @@
   font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent);
 }
 .winter-awd svg { width: 12px; height: 12px; }
+.car__badges {
+  position: absolute; top: 14px; left: 14px; right: 14px; z-index: 1;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 6px;
+}
+.car__media .car__badges .tag, .car__media .car__badges .winter-awd { position: static; }
+.car__badges .tag { margin-left: auto; }
 .info-panel .winter-awd { position: static; margin-left: 6px; vertical-align: middle; }
 a.winter-badge:hover { border-color: var(--accent); }
 
@@ -131,6 +137,3 @@ a.winter-badge:hover { border-color: var(--accent); }
   .snow { display: none; }
   .winter .hero__title .t-accent, .winter-badge svg { animation: none; }
 }
-
-/* Winterräder-Abzeichen unter das Marken-Abzeichen (kein Überlappen) */
-.car__media .winter-awd { left: auto; right: 14px; top: 52px; }

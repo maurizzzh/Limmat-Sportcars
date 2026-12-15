@@ -301,7 +301,8 @@ ol { padding: 0; list-style: none; }
 .calc__intro .lead { margin-bottom: 0; }
 .calc__box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(24px, 3.5vw, 44px); display: grid; gap: 26px; box-shadow: 0 40px 90px -50px rgba(0,0,0,.9); }
 .calc__box .field select { background-color: var(--bg); }
-.durations { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.durations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.calc__box > * { min-width: 0; }
 .durations button {
   height: 48px; border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--bg); cursor: pointer;
   font-size: 13px; font-weight: 700; font-stretch: var(--wide); letter-spacing: .04em; transition: all .2s var(--ease);
@@ -533,7 +534,7 @@ ol { padding: 0; list-style: none; }
   .usp p { grid-column: 2; }
   .promo__grid { grid-template-columns: 1fr; }
   .footer__grid { grid-template-columns: 1fr; }
-  .durations { grid-template-columns: repeat(2, 1fr); }
+  .durations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .calc__result .btn { width: 100%; }
   .gallery__thumbs { grid-auto-columns: calc((100% - 20px) / 3.4); }
   .gallery__nav { width: 40px; height: 40px; font-size: 26px; }

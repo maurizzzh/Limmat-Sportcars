@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Limmat Sportcars — Sportwagen mieten in Spreitenbach & Zürich</title>
+  <meta name="description" content="Sportwagen mieten ohne Kaution, ohne Kilometerbegrenzung und ab 18 Jahren. Lamborghini, McLaren, Brabus, AMG, BMW M und Audi RS — Limmat Sportcars, Industriestrasse 160, 8957 Spreitenbach.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="shell header__inner">
+    <a href="#top" class="header__logo" aria-label="Limmat Sportcars — Startseite">
+      <img src="assets/logo.png" alt="Limmat Sportcars" width="608" height="148">
+    </a>
+    <nav class="header__nav" aria-label="Hauptnavigation">
+      <a href="#flotte">Flotte</a>
+      <a href="#preise">Preise</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#gutschein">Gutschein</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a href="#kontakt" class="btn btn--gold btn--sm header__cta">Anfragen</a>
+    <button class="burger" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile / Fullscreen Menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="shell menu__nav" aria-label="Menü">
+    <a href="#top"><span>01</span>Start</a>
+    <a href="#flotte"><span>02</span>Flotte</a>
+    <a href="#preise"><span>03</span>Preise</a>
+    <a href="#ablauf"><span>04</span>Ablauf</a>
+    <a href="#gutschein"><span>05</span>Gutschein</a>
+    <a href="#kontakt"><span>06</span>Kontakt</a>
+  </nav>
+  <div class="shell menu__foot">
+    <a href="tel:+41764739585">076 473 95 85</a>
+    <a href="mailto:info@limmat-sportcars.ch">info@limmat-sportcars.ch</a>
+    <span>Industriestrasse 160, 8957 Spreitenbach</span>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Einleitung">
+    <div class="hero__slides" id="heroSlides"></div>
+    <div class="hero__shade"></div>
+
+    <ol class="hero__index" id="heroIndex"></ol>
+
+    <div class="shell hero__content">
+      <p class="eyebrow eyebrow--light reveal">Spreitenbach · Zürich</p>
+      <h1 class="hero__title reveal">
+        <span class="t-light">Sportwagen</span>
+        <span class="t-bold">Vermietung</span>
+        <span class="t-accent">Zürich</span>
+      </h1>
+      <div class="hero__ctas reveal">
+        <a href="#flotte" class="btn btn--gold">Fahrzeug wählen</a>
+        <a href="#preise" class="btn btn--ghost">Preis berechnen</a>
+      </div>
+
+      <dl class="hero__stats reveal">
+        <div><dt data-count="9">9</dt><dd>Fahrzeuge</dd></div>
+        <div><dt>CHF 0</dt><dd>Kaution</dd></div>
+        <div><dt>∞ km</dt><dd>Ohne Begrenzung</dd></div>
+        <div><dt>ab 18</dt><dd>Jahren</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Lamborghini</span><span>McLaren</span><span>Brabus</span><span>Mercedes-AMG</span><span>BMW M</span><span>Audi Sport</span><span class="hl">Ohne Kaution</span><span class="hl">Ab 18 Jahren</span><span class="hl">Kilometer unbegrenzt</span>
+      <span>Lamborghini</span><span>McLaren</span><span>Brabus</span><span>Mercedes-AMG</span><span>BMW M</span><span>Audi Sport</span><span class="hl">Ohne Kaution</span><span class="hl">Ab 18 Jahren</span><span class="hl">Kilometer unbegrenzt</span>
+    </div>
+  </div>
+
+  <!-- ============ FLOTTE ============ -->
+  <section class="section" id="flotte">
+    <div class="shell">
+      <p class="eyebrow reveal">Die Flotte</p>
+      <h2 class="h2 reveal"><span class="t-light">Neun Wagen.</span> <span class="t-bold">Kein <em>Kompromiss.</em></span></h2>
+
+      <div class="filterbar reveal">
+        <div class="filters" id="filters" role="tablist" aria-label="Nach Fahrzeugtyp filtern"></div>
+        <div class="filterbar__selects">
+          <label class="field field--compact">
+            <span class="field__label">Marke</span>
+            <select id="filterBrand" aria-label="Nach Marke filtern"></select>
+          </label>
+          <label class="field field--compact">
+            <span class="field__label">Modell</span>
+            <select id="filterModel" aria-label="Nach Modell filtern"></select>
+          </label>
+        </div>
+      </div>
+      <p class="fleet__count"><span id="fleetCount" aria-live="polite"></span> <button type="button" class="fleet__reset" id="filterReset" hidden>Filter zurücksetzen ×</button></p>
+
+      <div class="fleet" id="fleet"></div>
+
+      <p class="fleet__note">Mietdauer 3, 6, 12, 24 oder 48 Stunden oder das Paket Montag bis Freitag (inkl. 650 km) — den Endpreis zeigt der <a href="#preise">Preisrechner</a>.</p>
+    </div>
+  </section>
+
+  <!-- ============ PREISRECHNER ============ -->
+  <section class="section section--paper" id="preise">
+    <div class="shell calc">
+      <div class="calc__intro">
+        <p class="eyebrow reveal">Preisrechner</p>
+        <h2 class="h2 reveal"><span class="t-light">Wagen wählen.</span> <span class="t-bold">Preis <em>sehen.</em></span></h2>
+        <p class="lead reveal">Keine versteckten Kosten, keine Kaution. Wähle Fahrzeug und Mietdauer — der Preis steht sofort fest.</p>
+      </div>
+
+      <div class="calc__box reveal">
+        <label class="field">
+          <span class="field__label">Fahrzeug</span>
+          <select id="calcCar"></select>
+        </label>
+
+        <div class="field">
+          <span class="field__label">Mietdauer</span>
+          <div class="durations" id="calcDur" role="radiogroup" aria-label="Mietdauer"></div>
+        </div>
+
+        <div class="calc__result">
+          <div>
+            <span class="field__label">Dein Preis</span>
+            <output class="calc__price" id="calcPrice">CHF 0</output>
+            <span class="calc__meta" id="calcMeta"></span>
+          </div>
+          <a href="#kontakt" class="btn btn--gold" id="calcCta">Diesen Wagen anfragen</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABLAUF ============ -->
+  <section class="section" id="ablauf">
+    <div class="shell">
+      <p class="eyebrow reveal">In vier Schritten</p>
+      <h2 class="h2 reveal"><span class="t-light">Von der Anfrage</span><br><span class="t-bold">zur <em>Ausfahrt.</em></span></h2>
+
+      <ol class="steps">
+        <li class="reveal">
+          <span class="steps__num">01</span>
+          <h3>Anfragen</h3>
+          <p>Formular, WhatsApp oder Anruf. Wagen, Datum, Dauer — das genügt.</p>
+        </li>
+        <li class="reveal">
+          <span class="steps__num">02</span>
+          <h3>Bestätigung</h3>
+          <p>Wir melden uns schnell mit Verfügbarkeit und Fixpreis zurück.</p>
+        </li>
+        <li class="reveal">
+          <span class="steps__num">03</span>
+          <h3>Übergabe</h3>
+          <p>Ausweis zeigen, Vertrag unterschreiben, kurze Fahrzeugeinführung — fertig.</p>
+        </li>
+        <li class="reveal">
+          <span class="steps__num">04</span>
+          <h3>Losfahren</h3>
+          <p>Freie Kilometer, keine Kaution. Rückgabe wie besprochen in Spreitenbach.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ SOCIAL ============ -->
+  <section class="social">
+    <div class="shell social__inner">
+      <div>
+        <p class="eyebrow eyebrow--light">Instagram &amp; TikTok</p>
+        <a class="social__handle" href="https://www.instagram.com/limmat.sportcars" target="_blank" rel="noopener">@limmat.sportcars</a>
+      </div>
+      <div class="social__links">
+        <a class="btn btn--ghost" href="https://www.instagram.com/limmat.sportcars" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn--ghost" href="https://www.tiktok.com/@limmatsportcars" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GUTSCHEIN ============ -->
+  <section class="promo" id="gutschein">
+    <div class="promo__bg" style="background-image:url('https://www.limmat-sportcars.ch/cdn/shop/files/DSC5416.jpg?v=1763497606&width=1800')"></div>
+    <div class="shell promo__inner">
+      <div class="promo__text">
+        <p class="eyebrow eyebrow--light reveal">Geschenkgutschein</p>
+        <h2 class="h2 h2--light reveal"><span class="t-light">Verschenke</span><br><span class="t-bold"><em>Fahrspass.</em></span></h2>
+        <p class="reveal">Geburtstag, Jubiläum oder einfach so: Mit einem Gutschein von Limmat Sportcars verschenkst du ein Erlebnis, das bleibt. Frei wählbarer Betrag, einlösbar für alle Fahrzeuge der Flotte.</p>
+        <div class="promo__ctas reveal">
+          <a href="#kontakt" class="btn btn--light" data-prefill="Gutschein">Gutschein anfragen</a>
+          <a href="tel:+41764739585" class="btn btn--ghost">076 473 95 85</a>
+        </div>
+      </div>
+      <div class="promo__grid reveal">
+        <div><span>Betrag</span><strong>Frei wählbar</strong></div>
+        <div><span>Einlösbar</span><strong>Für alle Fahrzeuge</strong></div>
+        <div><span>Perfekt für</span><strong>Geburtstag &amp; Feiertage</strong></div>
+        <div><span>Ab</span><strong>18 Jahren fahren</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KONTAKT ============ -->
+  <section class="section" id="kontakt">
+    <div class="shell contact">
+      <div class="contact__form-wrap">
+        <p class="eyebrow reveal">Kontakt</p>
+        <h2 class="h2 reveal"><span class="t-light">Welchen willst</span><br><span class="t-bold">du <em>fahren?</em></span></h2>
+        <p class="lead reveal">Schreib uns Wagen, Datum und Dauer — du bekommst schnell eine Antwort mit Fixpreis.</p>
+
+        <form class="form reveal" id="form" novalidate>
+          <div class="form__row">
+            <label class="field"><span class="field__label">Name</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="field"><span class="field__label">Telefon</span><input name="phone" type="tel" autocomplete="tel" required></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span class="field__label">Fahrzeug</span><select name="car" id="formCar"></select></label>
+            <label class="field"><span class="field__label">Mietdauer</span><select name="duration" id="formDur"></select></label>
+          </div>
+          <div class="form__row">
+            <label class="field"><span class="field__label">Datum</span><input name="date" type="date"></label>
+            <label class="field"><span class="field__label">Abholzeit</span><input name="time" type="time"></label>
+          </div>
+          <label class="field"><span class="field__label">Nachricht (optional)</span><textarea name="msg" rows="3" id="formMsg"></textarea></label>
+          <p class="form__error" id="formError" role="alert"></p>
+          <div class="form__ctas">
+            <button type="submit" class="btn btn--gold" data-via="mail">Anfrage senden</button>
+            <button type="submit" class="btn btn--wa" data-via="wa">WhatsApp</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="contact__info">
+        <dl class="info">
+          <div><dt>Telefon</dt><dd><a href="tel:+41764739585">076 473 95 85</a></dd></div>
+          <div><dt>WhatsApp</dt><dd><a href="https://wa.me/41764739585" target="_blank" rel="noopener">Nachricht schreiben →</a></dd></div>
+          <div><dt>E-Mail</dt><dd><a href="mailto:info@limmat-sportcars.ch">info@limmat-sportcars.ch</a></dd></div>
+          <div><dt>Standort</dt><dd>Industriestrasse 160<br>8957 Spreitenbach</dd></div>
+        </dl>
+        <p class="info__hint">Wir befinden uns im ersten Stock des Harry Homes Gebäudes. Parkplätze sind vor Ort vorhanden.</p>
+        <div class="map">
+          <iframe title="Karte: Limmat Sportcars, Industriestrasse 160, Spreitenbach" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Industriestrasse%20160%2C%208957%20Spreitenbach&z=15&output=embed"></iframe>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ WARUM ============ -->
+  <section class="section section--paper" id="warum">
+    <div class="shell">
+      <p class="eyebrow reveal">Warum Limmat</p>
+      <h2 class="h2 reveal"><span class="t-light">Einsteigen.</span><br><span class="t-bold">Losfahren.</span></h2>
+
+      <ol class="usp">
+        <li class="reveal"><span class="usp__num">01</span><div><strong>CHF 0</strong><small>Kaution</small></div><p>Kein Betrag, der wochenlang auf der Karte blockiert ist. Du zahlst die Miete — sonst nichts.</p></li>
+        <li class="reveal"><span class="usp__num">02</span><div><strong>Ab 18</strong><small>Jahren</small></div><p>Wir öffnen die Türen zu einem unvergesslichen Fahrerlebnis auch für junge Fahrbegeisterte.</p></li>
+        <li class="reveal"><span class="usp__num">03</span><div><strong>Unbegrenzt</strong><small>Kilometer</small></div><p>Grenzenlose Freiheit auf der Strasse bei allen Mieten von 3 bis 48 Stunden. Beim Paket Montag bis Freitag sind 650 km inbegriffen.</p></li>
+        <li class="reveal"><span class="usp__num">04</span><div><strong>Ab 3 Std.</strong><small>Flexibel</small></div><p>Für die Ausfahrt am Abend, die Pässe am Wochenende oder die ganze Woche.</p></li>
+        <li class="reveal"><span class="usp__num">05</span><div><strong>Reibungslos</strong><small>Übergabe</small></div><p>Nach einer kurzen Fahrzeugeinführung kannst du sofort losfahren.</p></li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell footer__grid">
+    <div class="footer__brand">
+      <img src="assets/logo.png" alt="Limmat Sportcars" width="608" height="148">
+      <p>Sportwagenvermietung in Spreitenbach bei Zürich. Ohne Kaution, ohne Kilometerbegrenzung, ab 18 Jahren.</p>
+    </div>
+    <div>
+      <h4>Seiten</h4>
+      <a href="#top">Start</a><a href="#flotte">Flotte</a><a href="#preise">Preise</a><a href="#gutschein">Gutschein</a><a href="#kontakt">Kontakt</a>
+    </div>
+    <div>
+      <h4>Flotte</h4>
+      <div id="footerFleet"></div>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <a href="tel:+41764739585">076 473 95 85</a>
+      <a href="mailto:info@limmat-sportcars.ch">info@limmat-sportcars.ch</a>
+      <a href="https://www.instagram.com/limmat.sportcars" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@limmatsportcars" target="_blank" rel="noopener">TikTok</a>
+      <span>Industriestrasse 160<br>8957 Spreitenbach</span>
+    </div>
+  </div>
+  <div class="shell footer__bottom">
+    <span>© <span id="year">2026</span></span>
+    <span class="footer__legal">
+      <a href="https://www.limmat-sportcars.ch/policies/terms-of-service">AGB</a>
+      <a href="https://www.limmat-sportcars.ch/policies/privacy-policy">Datenschutz</a>
+      <a href="https://www.limmat-sportcars.ch/policies/legal-notice">Impressum</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/41764739585" target="_blank" rel="noopener" aria-label="WhatsApp schreiben">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.89-3.32-8.03z"/></svg>
+</a>
+
+<!-- Fahrzeug-Detail (Modal) -->
+<dialog class="modal" id="modal" aria-labelledby="modalTitle" tabindex="-1">
+  <button class="modal__close" type="button" aria-label="Schliessen" data-close>&times;</button>
+  <div class="modal__grid">
+    <div class="modal__gallery">
+      <img id="modalImg" alt="">
+      <div class="modal__thumbs" id="modalThumbs"></div>
+    </div>
+    <div class="modal__body">
+      <span class="tag" id="modalBrand"></span>
+      <h3 id="modalTitle"></h3>
+      <p class="modal__spec" id="modalSpec"></p>
+      <table class="prices" id="modalPrices"></table>
+      <p class="modal__note">Ohne Kaution · Kilometer unbegrenzt (Mo–Fr inkl. 650 km)</p>
+      <div class="modal__ctas">
+        <a href="#kontakt" class="btn btn--gold" id="modalCta" data-close>Anfragen</a>
+        <a href="#" class="btn btn--wa" id="modalWa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -62,12 +62,6 @@ const CARS = [
     prices: { '3h': 200, '6h': 350, '12h': 520, '24h': 690, '48h': 1190, week: 999 },
     images: ['26_7ff4477f-83b8-4391-9be6-c502ed710fdb.png?v=1781162635', '27_a766533f-cc19-48a1-a5af-476965638f56.png?v=1781162636', '25_a2aa8e88-78b2-4c07-b8c1-ccdc8af00653.png?v=1781162636', '28_ebc1243a-c677-46b6-9572-7b0e9f04e00c.png?v=1781162636', '30_71949470-1f5b-4f24-a901-d716e859eee5.png?v=1781162732', '29_b8f0cef0-8252-473b-be4f-1f8129661ce1.png?v=1781162734'],
   },
-  {
-    id: 'rs3', brand: 'Audi', model: 'RS3', type: 'Sportwagen', name: 'Audi RS3',
-    spec: '5-Zylinder Turbo · quattro',
-    prices: { '3h': 150, '6h': 250, '12h': 350, '24h': 500, '48h': 800, week: 700 },
-    images: ['DesignohneTitel_3.png?v=1775681701', '4_b40835f5-b0cf-4d70-860d-09e1612f8d1d.jpg?v=1775681701', '5_a282b234-ea7b-431d-a0b3-c2392e276197.jpg?v=1775681701', '6.jpg?v=1775681701'],
-  },
 ];
 
 /* Titelbild Startseite. Mehrere Einträge = Diashow mit Nummern-Liste oben rechts.
@@ -156,5 +150,4 @@ const SPECS = {
   rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
   m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
-  rs3:     { accel: 3.8, ps: 400, vmax: 250, nm: 500, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
 };

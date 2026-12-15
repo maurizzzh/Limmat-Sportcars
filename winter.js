@@ -18,10 +18,15 @@ const WINTER_PRICES = {
   m4:      { '3h': 200, '6h': 300, '12h': 450,  '24h': 590,  '48h': 900 },
 };
 
+// Aktion gültig bis und mit 01.02.2027 — danach gelten automatisch wieder die Normalpreise
+const PROMO_END = new Date(2027, 1, 1, 23, 59, 59);   // Monat 1 = Februar
+const PROMO_UNTIL = '01.02.2027';
+const PROMO_ON = Date.now() <= PROMO_END.getTime();
+
 // Normale Preise merken, Aktionspreise aktiv setzen
 CARS.forEach((c) => {
   c.regular = { ...c.prices };
-  Object.assign(c.prices, WINTER_PRICES[c.id] || {});
+  if (PROMO_ON) Object.assign(c.prices, WINTER_PRICES[c.id] || {});
 });
 const onSale = (car, k) => car.regular[k] !== car.prices[k];
 const wasHTML = (car, k) => (onSale(car, k) ? `<s class="was">${chf(car.regular[k])}</s>` : '');
@@ -39,9 +44,9 @@ document.addEventListener('DOMContentLoaded', () => {
     b.innerHTML = `${FLAKE}Winterfit${awd(id) ? ' · Allrad' : ''}`;
     return b;
   };
-  const saleCars = CARS.filter((c) => WINTER_PRICES[c.id]);
+  const saleCars = PROMO_ON ? CARS.filter((c) => WINTER_PRICES[c.id]) : [];
   // grösster Rabatt über alle Aktionspreise (für «bis zu … %»)
-  const maxOff = Math.floor(Math.max(...saleCars.flatMap((c) =>
+  const maxOff = Math.floor(Math.max(0, ...saleCars.flatMap((c) =>
     Object.keys(WINTER_PRICES[c.id]).map((k) => 1 - c.prices[k] / c.regular[k]))) * 100);
 
   /* ---------- Fahrzeugkarten ---------- */
@@ -60,20 +65,29 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  /* ---------- Flotte: Hinweis Gültigkeit ---------- */
+  const fleet = $('#fleet');
+  if (fleet && PROMO_ON) {
+    const n = document.createElement('p');
+    n.className = 'deal-note deal-note--fleet';
+    n.innerHTML = `${FLAKE}<span><b>Winteraktion</b> — Aktionspreise gültig bis ${PROMO_UNTIL}</span>`;
+    fleet.before(n);
+  }
+
   /* ---------- Startseite ---------- */
   const hero = $('.hero__content');
-  if (hero) {
+  if (hero && PROMO_ON) {
     const badge = document.createElement('a');
     badge.href = '#winter';
     badge.className = 'winter-badge';
-    badge.innerHTML = `${FLAKE}Winteraktion · bis ${maxOff} % günstiger`;
+    badge.innerHTML = `${FLAKE}Winteraktion bis ${PROMO_UNTIL}`;
     hero.insertBefore(badge, hero.firstElementChild);
 
     // Laufband (beide Hälften gleich, damit es nahtlos läuft)
     const track = $('.marquee__track');
     if (track) {
       const half = track.children.length / 2;
-      const extra = ['❄ Winteraktion', `Bis ${maxOff} % günstiger`, 'Alle Fahrzeuge winterfit', 'Gutscheine zu Weihnachten'];
+      const extra = [`❄ Winteraktion bis ${PROMO_UNTIL}`, `Bis ${maxOff} % günstiger`, 'Alle Fahrzeuge winterfit', 'Gutscheine zu Weihnachten'];
       [half, 0].forEach((pos) => {
         extra.slice().reverse().forEach((t) => {
           const s = document.createElement('span');
@@ -91,16 +105,16 @@ document.addEventListener('DOMContentLoaded', () => {
     sec.innerHTML = `
       <div class="shell winter-special__grid">
         <div>
-          <p class="eyebrow">Winteraktion</p>
+          <p class="eyebrow">Winteraktion bis ${PROMO_UNTIL}</p>
           <h2 class="h2"><span class="t-light">Sportwagen zum</span> <span class="t-bold"><em>Winterpreis.</em></span></h2>
-          <p class="winter-special__lead">Diesen Winter fährst du ${saleCars.length} unserer Fahrzeuge bis zu ${maxOff} % günstiger — für 3, 6, 12, 24 oder 48 Stunden. Alle Fahrzeuge sind winterfit, wie immer ohne Kaution und ohne Kilometerbegrenzung.</p>
+          <p class="winter-special__lead">Bis zum 1. Februar 2027 fährst du ${saleCars.length} unserer Fahrzeuge bis zu ${maxOff} % günstiger — für 3, 6, 12, 24 oder 48 Stunden. Alle Fahrzeuge sind winterfit, wie immer ohne Kaution und ohne Kilometerbegrenzung.</p>
           <div class="winter-special__ctas">
             <a href="#flotte" class="btn btn--gold">Aktionsfahrzeug wählen</a>
             <a href="#gutschein" class="btn btn--ghost">Gutschein verschenken</a>
           </div>
         </div>
         <div>
-          <p class="winter-list__title">Aktionspreis für 24 Stunden</p>
+          <p class="winter-list__title">Aktionspreis 24 Stunden · gültig bis ${PROMO_UNTIL}</p>
           <ul class="winter-list">
             ${saleCars.map((c) => `
               <li><a href="${carUrl(c)}">
@@ -120,10 +134,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const was = document.createElement('s');
       was.className = 'calc__was';
       out.before(was);
+      const until = document.createElement('span');
+      until.className = 'calc__until';
+      until.innerHTML = `${FLAKE}Winteraktionspreis, gültig bis ${PROMO_UNTIL}`;
+      out.after(until);
       const sync = () => {
         const car = byId(calcState.car);
         was.textContent = onSale(car, calcState.dur) ? chf(car.regular[calcState.dur]) : '';
-        was.hidden = !was.textContent;
+        was.hidden = until.hidden = !was.textContent;
       };
       new MutationObserver(sync).observe(out, { childList: true, characterData: true, subtree: true });
       sync();
@@ -137,14 +155,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (car && list) {
     const tag = $('#carTag');
     tag.after(wheelBadge(car.id));
-    if (WINTER_PRICES[car.id]) {
+    if (PROMO_ON && WINTER_PRICES[car.id]) {
       $$('button[data-dur]', list).forEach((b) => {
         const k = b.dataset.dur;
         if (onSale(car, k)) $('strong', b).insertAdjacentHTML('afterbegin', wasHTML(car, k));
       });
       const note = document.createElement('p');
       note.className = 'deal-note';
-      note.innerHTML = `${FLAKE}<span><b>Winteraktion</b> — reduzierte Preise für 3 bis 48 Stunden</span>`;
+      note.innerHTML = `${FLAKE}<span><b>Winteraktion</b> — Aktionspreise gültig bis ${PROMO_UNTIL}</span>`;
       list.before(note);
       // WhatsApp-Text: Winteraktion erwähnen
       const wa = $('#carWa');

@@ -232,8 +232,12 @@ function openModal(car) {
   $('#modalTitle').textContent = car.name;
   $('#modalSpec').textContent = car.spec;
   const main = $('#modalImg');
-  main.removeAttribute('src');
-  main.src = img(car.images[0], 1400);
+  // sofort das bereits geladene Kartenbild (Aussenansicht) zeigen, danach in höherer Auflösung ersetzen
+  main.src = img(car.images[0], 900);
+  const hi = new Image();
+  hi.onload = () => { if (main.dataset.car === car.id && main.src.includes(car.images[0].split('?')[0])) main.src = hi.src; };
+  hi.src = img(car.images[0], 1400);
+  main.dataset.car = car.id;
   main.alt = car.name;
   const thumbs = $('#modalThumbs');
   thumbs.innerHTML = car.images.map((f, i) =>

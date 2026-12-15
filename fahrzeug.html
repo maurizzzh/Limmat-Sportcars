@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fahrzeug mieten — Limmat Sportcars</title>
+  <meta name="description" content="Sportwagen mieten ohne Kaution, ohne Kilometerbegrenzung und ab 18 Jahren. Lamborghini, McLaren, Brabus, AMG, BMW M und Audi RS — Limmat Sportcars, Industriestrasse 160, 8957 Spreitenbach.">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="fahrzeug">
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="shell header__inner">
+    <a href="index.html" class="header__logo" aria-label="Limmat Sportcars — Startseite">
+      <img src="assets/logo.png" alt="Limmat Sportcars" width="608" height="148">
+    </a>
+    <nav class="header__nav" aria-label="Hauptnavigation">
+      <a href="index.html#flotte">Flotte</a>
+      <a href="index.html#preise">Preise</a>
+      <a href="index.html#ablauf">Ablauf</a>
+      <a href="index.html#gutschein">Gutschein</a>
+      <a href="index.html#kontakt">Kontakt</a>
+    </nav>
+    <a href="index.html#kontakt" class="btn btn--gold btn--sm header__cta">Anfragen</a>
+    <button class="burger" id="burger" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile / Fullscreen Menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="shell menu__nav" aria-label="Menü">
+    <a href="index.html#top"><span>01</span>Start</a>
+    <a href="index.html#flotte"><span>02</span>Flotte</a>
+    <a href="index.html#preise"><span>03</span>Preise</a>
+    <a href="index.html#ablauf"><span>04</span>Ablauf</a>
+    <a href="index.html#gutschein"><span>05</span>Gutschein</a>
+    <a href="index.html#kontakt"><span>06</span>Kontakt</a>
+  </nav>
+  <div class="shell menu__foot">
+    <a href="tel:+41764739585">076 473 95 85</a>
+    <a href="mailto:info@limmat-sportcars.ch">info@limmat-sportcars.ch</a>
+    <span>Industriestrasse 160, 8957 Spreitenbach</span>
+  </div>
+</div>
+
+<main id="top" class="detail">
+
+  <!-- ============ FAHRZEUG ============ -->
+  <section class="detail__top">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Brotkrümel">
+        <a href="index.html#flotte" class="crumbs__back">← Zurück zur Flotte</a>
+        <span class="crumbs__path"><a href="index.html">Start</a> / <a href="index.html#flotte">Flotte</a> / <span id="crumbName"></span></span>
+      </nav>
+
+      <div class="detail__grid">
+        <!-- Galerie -->
+        <div class="gallery">
+          <div class="gallery__main">
+            <img id="galleryImg" alt="">
+            <button type="button" class="gallery__nav gallery__nav--prev" id="galleryPrev" aria-label="Vorheriges Bild">‹</button>
+            <button type="button" class="gallery__nav gallery__nav--next" id="galleryNext" aria-label="Nächstes Bild">›</button>
+            <span class="gallery__count" id="galleryCount"></span>
+          </div>
+          <div class="gallery__thumbs" id="galleryThumbs"></div>
+        </div>
+
+        <!-- Infos & Preise -->
+        <aside class="info-panel">
+          <span class="tag" id="carTag"></span>
+          <h1 class="info-panel__title" id="carName"></h1>
+          <p class="info-panel__spec" id="carSpec"></p>
+
+          <div class="info-panel__from">
+            <span>ab / 3 h</span>
+            <strong id="carFrom"></strong>
+          </div>
+
+          <p class="field__label">Mietdauer wählen</p>
+          <div class="price-list" id="priceList" role="radiogroup" aria-label="Mietdauer"></div>
+
+          <div class="info-panel__ctas">
+            <a href="index.html#kontakt" class="btn btn--gold" id="carCta">Jetzt anfragen</a>
+            <a href="#" class="btn btn--wa" id="carWa" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+          <a class="info-panel__call" href="tel:+41764739585">Oder anrufen: <strong>076 473 95 85</strong></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INKLUSIVE ============ -->
+  <section class="section section--paper detail__incl">
+    <div class="shell">
+      <p class="eyebrow reveal">Inklusive</p>
+      <ul class="incl">
+        <li class="reveal"><strong>CHF 0</strong><span>Kaution</span></li>
+        <li class="reveal"><strong>∞ km</strong><span>Bei 3 – 48 Std. (Mo–Fr inkl. 650 km)</span></li>
+        <li class="reveal"><strong>ab 18</strong><span>Jahren fahren</span></li>
+        <li class="reveal"><strong>Spreitenbach</strong><span>Übergabe Industriestrasse 160</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ WEITERE FAHRZEUGE ============ -->
+  <section class="section">
+    <div class="shell">
+      <p class="eyebrow reveal">Weitere Fahrzeuge</p>
+      <h2 class="h2 reveal"><span class="t-light">Auch spannend.</span> <span class="t-bold"><em>Entdecke mehr.</em></span></h2>
+      <div class="fleet" id="moreCars"></div>
+      <p class="detail__all"><a href="index.html#flotte" class="btn btn--ghost">Alle Fahrzeuge ansehen</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell footer__grid">
+    <div class="footer__brand">
+      <img src="assets/logo.png" alt="Limmat Sportcars" width="608" height="148">
+      <p>Sportwagenvermietung in Spreitenbach bei Zürich. Ohne Kaution, ohne Kilometerbegrenzung, ab 18 Jahren.</p>
+    </div>
+    <div>
+      <h4>Seiten</h4>
+      <a href="index.html#top">Start</a><a href="index.html#flotte">Flotte</a><a href="index.html#preise">Preise</a><a href="index.html#gutschein">Gutschein</a><a href="index.html#kontakt">Kontakt</a>
+    </div>
+    <div>
+      <h4>Flotte</h4>
+      <div id="footerFleet"></div>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <a href="tel:+41764739585">076 473 95 85</a>
+      <a href="mailto:info@limmat-sportcars.ch">info@limmat-sportcars.ch</a>
+      <a href="https://www.instagram.com/limmat.sportcars" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@limmatsportcars" target="_blank" rel="noopener">TikTok</a>
+      <span>Industriestrasse 160<br>8957 Spreitenbach</span>
+    </div>
+  </div>
+  <div class="shell footer__bottom">
+    <span>© <span id="year">2026</span></span>
+    <span class="footer__legal">
+      <a href="https://www.limmat-sportcars.ch/policies/terms-of-service">AGB</a>
+      <a href="https://www.limmat-sportcars.ch/policies/privacy-policy">Datenschutz</a>
+      <a href="https://www.limmat-sportcars.ch/policies/legal-notice">Impressum</a>
+    </span>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<a class="wa-float" href="https://wa.me/41764739585" target="_blank" rel="noopener" aria-label="WhatsApp schreiben">
+  <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43a9.38 9.38 0 0 1 9.43 9.44c0 5.2-4.24 9.43-9.44 9.43zm8.03-17.46A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.6l6.02-1.58a11.33 11.33 0 0 0 5.42 1.38h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.89-3.32-8.03z"/></svg>
+</a>
+
+
+<script src="common.js"></script>
+<script src="fahrzeug.js"></script>
+</body>
+</html>

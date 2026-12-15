@@ -63,12 +63,6 @@ const CARS = [
     images: ['26_7ff4477f-83b8-4391-9be6-c502ed710fdb.png?v=1781162635', '27_a766533f-cc19-48a1-a5af-476965638f56.png?v=1781162636', '25_a2aa8e88-78b2-4c07-b8c1-ccdc8af00653.png?v=1781162636', '28_ebc1243a-c677-46b6-9572-7b0e9f04e00c.png?v=1781162636', '30_71949470-1f5b-4f24-a901-d716e859eee5.png?v=1781162732', '29_b8f0cef0-8252-473b-be4f-1f8129661ce1.png?v=1781162734'],
   },
   {
-    id: 'c63', brand: 'Mercedes', model: 'C63 S AMG', type: 'Sportwagen', name: 'Mercedes-AMG C63 S',
-    spec: 'V8 Biturbo · Heckantrieb · AMG',
-    prices: { '3h': 200, '6h': 350, '12h': 520, '24h': 690, '48h': 1190, week: 999 },
-    images: ['21_7e45a7aa-1629-40cb-9d82-8b9deee35152.png?v=1781162269', '22_20012f62-4d03-4597-bcb7-6ba0a5456317.png?v=1781162268', '24_4e479662-7423-4e83-acb2-92c38072ef9c.png?v=1781162268', '23_bc7c59e6-b056-465c-b9e8-1db2646ab026.png?v=1781162271'],
-  },
-  {
     id: 'rs3', brand: 'Audi', model: 'RS3', type: 'Sportwagen', name: 'Audi RS3',
     spec: '5-Zylinder Turbo · quattro',
     prices: { '3h': 150, '6h': 250, '12h': 350, '24h': 500, '48h': 800, week: 700 },
@@ -162,6 +156,5 @@ const SPECS = {
   rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
   m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
-  c63:     { accel: 4.0, ps: 510, vmax: 250, nm: 700, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   rs3:     { accel: 3.8, ps: 400, vmax: 250, nm: 500, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
 };

@@ -92,6 +92,87 @@
   });
   setDur(dur);
 
+  /* ---------- Fahrzeugdaten: Tachos ---------- */
+  const spec = SPECS[car.id];
+  if (!spec) {
+    $('#specs').hidden = true;
+  } else {
+    // Tacho: 270°-Bogen, Mittelpunkt (100,100), Radius 82
+    const CX = 100, CY = 100, R = 82, START = 135, SWEEP = 270;
+    const pt = (deg, r) => {
+      const a = (deg * Math.PI) / 180;
+      return [CX + r * Math.cos(a), CY + r * Math.sin(a)];
+    };
+    const arc = (r, from, to) => {
+      const [x1, y1] = pt(from, r);
+      const [x2, y2] = pt(to, r);
+      return `M${x1.toFixed(2)} ${y1.toFixed(2)} A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+    };
+    const ticks = () => {
+      let out = '';
+      for (let i = 0; i <= 30; i++) {
+        const deg = START + (SWEEP / 30) * i;
+        const major = i % 5 === 0;
+        const [x1, y1] = pt(deg, R - 10);
+        const [x2, y2] = pt(deg, R - (major ? 22 : 15));
+        out += `<line x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" class="${major ? 'tick tick--major' : 'tick'}"/>`;
+      }
+      return out;
+    };
+    const clamp01 = (v) => Math.max(0.04, Math.min(1, v));
+    const gauges = [
+      { value: spec.accel, decimals: 1, unit: 'Sek.', label: '0–100 km/h', fill: clamp01((7 - spec.accel) / (7 - 2.5)) },
+      { value: spec.ps, decimals: 0, unit: 'PS', label: 'Leistung', fill: clamp01(spec.ps / 800), hot: true },
+      { value: spec.vmax, decimals: 0, unit: 'km/h', label: 'Spitze', fill: clamp01(spec.vmax / 350) },
+    ];
+    $('#gauges').innerHTML = gauges.map((g, i) => `
+      <figure class="gauge${g.hot ? ' gauge--hot' : ''}" data-i="${i}">
+        <svg viewBox="0 0 200 178" aria-hidden="true">
+          <path d="${arc(R, START, START + SWEEP)}" class="gauge__track"/>
+          ${ticks()}
+          <path d="${arc(R, START, START + SWEEP)}" class="gauge__value" pathLength="100" style="--fill:${(g.fill * 100).toFixed(1)}"/>
+        </svg>
+        <figcaption>
+          <strong class="gauge__num" data-to="${g.value}" data-dec="${g.decimals}">${g.value.toFixed(g.decimals)}</strong>
+          <span class="gauge__unit">${g.unit}</span>
+          <span class="gauge__label">${g.label}</span>
+        </figcaption>
+      </figure>`).join('');
+
+    $('#specsFacts').innerHTML = [
+      ['Drehmoment', String(spec.nm), 'Nm'],
+      ['Motor', spec.engine, spec.engineNote],
+      ['Antrieb', spec.drive, spec.driveNote],
+      ['Sitze', String(spec.seats), ''],
+    ].map(([k, v, sub]) => `<div><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`).join('');
+
+    // Animation beim Hineinscrollen: Bogen füllt sich, Zahlen zählen hoch
+    const specsEl = $('#specs');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const run = () => {
+      specsEl.classList.add('is-live');
+      if (reduce) return;
+      $$('.gauge__num', specsEl).forEach((el) => {
+        const to = parseFloat(el.dataset.to);
+        const dec = +el.dataset.dec;
+        const t0 = performance.now();
+        const dur = 1400;
+        const step = (t) => {
+          const p = Math.min(1, (t - t0) / dur);
+          const e = 1 - Math.pow(1 - p, 3);
+          el.textContent = (to * e).toFixed(dec);
+          if (p < 1) requestAnimationFrame(step);
+        };
+        el.textContent = (0).toFixed(dec);
+        requestAnimationFrame(step);
+      });
+    };
+    const so = new IntersectionObserver((en) => {
+      if (en[0].isIntersecting) { run(); so.disconnect(); }
+    }, { threshold: 0.35 });
+    so.observe(specsEl);
+  }
+
   /* ---------- Weitere Fahrzeuge: gleicher Typ zuerst ---------- */
   const others = CARS.filter((c) => c.id !== car.id)
     .sort((a, b) => (b.type === car.type) - (a.type === car.type))

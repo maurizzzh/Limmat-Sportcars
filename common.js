@@ -150,3 +150,18 @@ function initPage() {
   const y = $('#year');
   if (y) y.textContent = new Date().getFullYear();
 }
+
+/* ---------- Fahrzeugdaten (Werksangaben der Serienmodelle) ----------
+   accel = 0–100 km/h in Sek., ps = Leistung, vmax = Spitze in km/h, nm = Drehmoment.
+   Bitte mit euren Fahrzeugpapieren abgleichen (Tuning wie Brabus/Novitec kann abweichen). */
+const SPECS = {
+  huracan: { accel: 3.2, ps: 610, vmax: 325, nm: 560, engine: '5.2 L V10', engineNote: 'Saugmotor', drive: 'Allrad', driveNote: 'Permanent', seats: 2 },
+  urus:    { accel: 3.6, ps: 650, vmax: 305, nm: 850, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'Permanent', seats: 5 },
+  mclaren: { accel: 3.2, ps: 570, vmax: 328, nm: 600, engine: '3.8 L V8', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 2 },
+  g63:     { accel: 4.5, ps: 585, vmax: 220, nm: 850, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: '4MATIC', seats: 5 },
+  rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
+  m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
+  m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
+  c63:     { accel: 4.0, ps: 510, vmax: 250, nm: 700, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
+  rs3:     { accel: 3.8, ps: 400, vmax: 250, nm: 500, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
+};

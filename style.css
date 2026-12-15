@@ -388,7 +388,13 @@ ol { padding: 0; list-style: none; }
 .crumbs { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; font-size: 13px; color: var(--mute); }
 .crumbs__back { color: var(--accent); font-weight: 600; letter-spacing: .02em; }
 .crumbs a:hover { color: var(--text); }
-.detail__grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: start; }
+.detail__grid {
+  display: grid; grid-template-columns: 1.45fr 1fr; column-gap: clamp(28px, 4vw, 64px); row-gap: 28px; align-items: start;
+  grid-template-areas: "gallery panel" "specs panel";
+}
+.gallery { grid-area: gallery; }
+.info-panel { grid-area: panel; }
+.specs { grid-area: specs; }
 
 .gallery { min-width: 0; }
 .gallery__main { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 10; background: var(--surface); border: 1px solid var(--line); }
@@ -444,6 +450,40 @@ ol { padding: 0; list-style: none; }
 .detail__all { margin-top: 36px; text-align: center; }
 .car__link:hover { color: var(--accent); }
 
+/* ---------- Fahrzeugdaten / Tachos ---------- */
+.specs { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 3vw, 34px); min-width: 0; }
+.specs__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.specs__title { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent); }
+.specs__src { font-size: 13px; color: var(--mute); }
+.gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 24px); }
+.gauge { position: relative; margin: 0; }
+.gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gauge__track { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 4; stroke-linecap: round; }
+.gauge__value {
+  fill: none; stroke: var(--text); stroke-width: 4.5; stroke-linecap: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1.4s var(--ease-out);
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.25));
+}
+.gauge--hot .gauge__value { stroke: var(--accent); filter: drop-shadow(0 0 6px rgba(201,178,122,.55)); }
+.specs.is-live .gauge__value { stroke-dashoffset: calc(100 - var(--fill)); }
+.tick { stroke: rgba(255,255,255,.35); stroke-width: 1.4; stroke-linecap: round; }
+.tick--major { stroke: rgba(255,255,255,.8); stroke-width: 2.2; }
+.gauge figcaption {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-top: 12%; text-align: center; pointer-events: none;
+}
+.gauge__num { font-size: clamp(24px, 2.9vw, 42px); font-weight: 800; font-style: italic; font-stretch: var(--wide); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.gauge--hot .gauge__num { color: var(--text); }
+.gauge__unit { margin-top: 8px; font-size: clamp(10px, 1vw, 12px); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-stretch: var(--wide); }
+.gauge__label { margin-top: 6px; font-size: clamp(9px, .9vw, 11px); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-stretch: var(--wide); }
+.specs__facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 22px 0 0; border-top: 1px solid var(--line-strong); }
+.specs__facts > div { padding: 18px 10px 4px; text-align: center; }
+.specs__facts > div + div { border-left: 1px solid var(--line-strong); }
+.specs__facts dt { font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); font-stretch: var(--wide); }
+.specs__facts dd { margin: 10px 0 0; font-size: clamp(17px, 1.7vw, 22px); font-weight: 800; font-stretch: 110%; line-height: 1.15; }
+.specs__facts small { display: block; margin-top: 4px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out); }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -451,6 +491,7 @@ ol { padding: 0; list-style: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .marquee__track { animation: none; }
   .hero__slide, .hero__slide.is-active { transition: opacity .6s; animation: none !important; transform: none !important; }
+  .gauge__value { transition: none; }
   .hero__glare { display: none; }
   .hero__slides { transform: none !important; }
   html { scroll-behavior: auto; }
@@ -467,7 +508,7 @@ ol { padding: 0; list-style: none; }
   .header__nav, .header__cta { display: none; }
   .burger { display: block; }
   .calc, .promo__inner, .contact { grid-template-columns: 1fr; }
-  .detail__grid { grid-template-columns: 1fr; }
+  .detail__grid { grid-template-columns: 1fr; grid-template-areas: "gallery" "panel" "specs"; }
   .info-panel { position: static; }
 }
 @media (max-width: 720px) {
@@ -500,6 +541,15 @@ ol { padding: 0; list-style: none; }
   .detail__top { padding-top: calc(70px + 14px); }
   .gallery__main { border-radius: 12px; aspect-ratio: 4 / 3; }
   .incl { grid-template-columns: 1fr 1fr; }
+  .specs__facts { grid-template-columns: 1fr 1fr; }
+  .specs__facts > div:nth-child(3) { border-left: 0; }
+  .specs__facts > div:nth-child(n+3) { border-top: 1px solid var(--line-strong); margin-top: 14px; }
+  .gauge { padding-bottom: 16px; }
+  .gauge__label { position: absolute; left: -4px; right: -4px; bottom: 0; margin: 0; letter-spacing: .06em; font-size: 9px; }
+  .gauge figcaption { padding-top: 6%; bottom: 16px; }
+  .gauge__num { font-size: 22px; }
+  .gauge__unit { font-size: 9px; margin-top: 5px; letter-spacing: .12em; }
+  .gauges { gap: 6px; }
   .incl li:nth-child(3) { padding-left: 0; border-left: 0; }
   .incl li:nth-child(n+3) { border-top: 1px solid var(--line-strong); margin-top: 18px; }
   .wa-float { width: 52px; height: 52px; right: 14px; bottom: 14px; }

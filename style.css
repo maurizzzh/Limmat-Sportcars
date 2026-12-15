@@ -455,7 +455,7 @@ ol { padding: 0; list-style: none; }
 
 /* ---------- Fahrzeugdaten / Tachos ---------- */
 .specs { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(22px, 3vw, 34px); min-width: 0; }
-.specs__head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 18px; }
+.specs__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; margin-bottom: 18px; }
 .specs__title { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent); }
 .specs__src { font-size: 13px; color: var(--mute); }
 .gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 24px); }
@@ -511,7 +511,8 @@ ol { padding: 0; list-style: none; }
   .header__nav, .header__cta { display: none; }
   .burger { display: block; }
   .calc, .promo__inner, .contact { grid-template-columns: 1fr; }
-  .detail__grid { grid-template-columns: 1fr; grid-template-areas: "gallery" "panel" "specs"; }
+  .detail__grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "gallery" "panel" "specs"; }
+  .detail__grid > * { min-width: 0; }
   .info-panel { position: static; }
 }
 @media (max-width: 720px) {
@@ -580,4 +581,10 @@ ol { padding: 0; list-style: none; }
   .hero__stats > div:nth-child(n+3) { border-top: 0; }
   .hero__stats dt { font-size: 16px; }
   .hero__stats dd { font-size: 9px; letter-spacing: .06em; }
+}
+
+/* Sehr kleine Handys */
+@media (max-width: 400px) {
+  .detail__all .btn { width: 100%; padding: 0 12px; letter-spacing: .06em; }
+  .price-list button { padding: 0 12px; }
 }

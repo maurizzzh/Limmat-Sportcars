@@ -456,7 +456,7 @@ ol { padding: 0; list-style: none; }
 .specs__title { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; font-stretch: var(--wide); color: var(--accent); }
 .specs__src { font-size: 13px; color: var(--mute); }
 .gauges { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 24px); }
-.gauge { position: relative; margin: 0; }
+.gauge { position: relative; margin: 0; padding-bottom: 26px; }
 .gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
 .gauge__track { fill: none; stroke: rgba(255,255,255,.14); stroke-width: 4; stroke-linecap: round; }
 .gauge__value {
@@ -470,13 +470,13 @@ ol { padding: 0; list-style: none; }
 .tick { stroke: rgba(255,255,255,.35); stroke-width: 1.4; stroke-linecap: round; }
 .tick--major { stroke: rgba(255,255,255,.8); stroke-width: 2.2; }
 .gauge figcaption {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding-top: 12%; text-align: center; pointer-events: none;
+  position: absolute; inset: 0 0 26px 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding-top: 10%; text-align: center; pointer-events: none;
 }
 .gauge__num { font-size: clamp(24px, 2.9vw, 42px); font-weight: 800; font-style: italic; font-stretch: var(--wide); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .gauge--hot .gauge__num { color: var(--text); }
 .gauge__unit { margin-top: 8px; font-size: clamp(10px, 1vw, 12px); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; font-stretch: var(--wide); }
-.gauge__label { margin-top: 6px; font-size: clamp(9px, .9vw, 11px); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-stretch: var(--wide); }
+.gauge__label { position: absolute; left: -6px; right: -6px; bottom: -26px; line-height: 26px; margin: 0; font-size: clamp(9px, .9vw, 11px); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); font-stretch: var(--wide); }
 .specs__facts { display: grid; grid-template-columns: repeat(4, 1fr); margin: 22px 0 0; border-top: 1px solid var(--line-strong); }
 .specs__facts > div { padding: 18px 10px 4px; text-align: center; }
 .specs__facts > div + div { border-left: 1px solid var(--line-strong); }
@@ -544,9 +544,9 @@ ol { padding: 0; list-style: none; }
   .specs__facts { grid-template-columns: 1fr 1fr; }
   .specs__facts > div:nth-child(3) { border-left: 0; }
   .specs__facts > div:nth-child(n+3) { border-top: 1px solid var(--line-strong); margin-top: 14px; }
-  .gauge { padding-bottom: 16px; }
-  .gauge__label { position: absolute; left: -4px; right: -4px; bottom: 0; margin: 0; letter-spacing: .06em; font-size: 9px; }
-  .gauge figcaption { padding-top: 6%; bottom: 16px; }
+  .gauge { padding-bottom: 18px; }
+  .gauge figcaption { bottom: 18px; padding-top: 6%; }
+  .gauge__label { bottom: -18px; line-height: 18px; letter-spacing: .06em; font-size: 9px; }
   .gauge__num { font-size: 22px; }
   .gauge__unit { font-size: 9px; margin-top: 5px; letter-spacing: .12em; }
   .gauges { gap: 6px; }

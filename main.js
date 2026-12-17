@@ -110,7 +110,8 @@ applyFilter(true);
 const calcCar = $('#calcCar');
 const calcDur = $('#calcDur');
 let calcState = { car: CARS[0].id, dur: '24h' };
-calcCar.innerHTML = CARS.map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
+// nur Fahrzeuge mit Preisen (ohne «Preis auf Anfrage»)
+calcCar.innerHTML = CARS.filter((c) => c.prices).map((c) => `<option value="${c.id}">${c.name}</option>`).join('');
 calcCar.value = calcState.car;
 calcDur.innerHTML = DURATIONS.map((d) => `<button type="button" role="radio" data-dur="${d.key}">${d.label}</button>`).join('');
 const updateCalc = () => {
@@ -193,9 +194,11 @@ form.addEventListener('submit', (e) => {
   const id = q.get('auto');
   if (id && CARS.some((c) => c.id === id)) {
     prefillForm(id, q.get('dauer') || undefined);
-    calcState.car = id; calcCar.value = id;
-    if (q.get('dauer')) calcState.dur = q.get('dauer');
-    updateCalc();
+    if (CARS.find((c) => c.id === id).prices) {
+      calcState.car = id; calcCar.value = id;
+      if (q.get('dauer')) calcState.dur = q.get('dauer');
+      updateCalc();
+    }
   }
 })();
 

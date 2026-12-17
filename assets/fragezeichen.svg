@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <!-- Platzhalter, bis Fotos des Fahrzeugs da sind -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="75%">
+      <stop offset="0" stop-color="#2a2a30"/>
+      <stop offset="1" stop-color="#111113"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <circle cx="800" cy="520" r="250" fill="none" stroke="#f4f3ef" stroke-opacity=".14" stroke-width="6"/>
+  <text x="800" y="520" dy=".36em" text-anchor="middle" font-family="'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="380" font-weight="800" font-style="italic" fill="#f4f3ef" fill-opacity=".5">?</text>
+</svg>

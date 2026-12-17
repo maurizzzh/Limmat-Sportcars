@@ -52,7 +52,7 @@ const CARS = [
     id: 'r8', brand: 'Audi', model: 'R8 V10+ Coupé', type: 'Supersportwagen', name: 'Audi R8 V10+ Coupé',
     spec: 'V10 Saugmotor · quattro · Mittelmotor',
     prices: null,
-    images: NO_PHOTO,
+    images: ['assets/fahrzeuge/r8-coupe-1.jpg', 'assets/fahrzeuge/r8-coupe-2.jpg', 'assets/fahrzeuge/r8-coupe-3.jpg', 'assets/fahrzeuge/r8-coupe-4.jpg'],
   },
   {
     id: 'r8spyder', brand: 'Audi', model: 'R8 V10+ Spyder', type: 'Supersportwagen', name: 'Audi R8 V10+ Spyder',
@@ -192,5 +192,6 @@ const SPECS = {
   rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
   m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
+  r8:      { accel: 3.2, ps: 610, vmax: 330, nm: 560, engine: '5.2 L V10', engineNote: 'Saugmotor', drive: 'Allrad', driveNote: 'quattro', seats: 2 },
   rs3:     { accel: 4.1, ps: 400, vmax: 250, nm: 480, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
 };

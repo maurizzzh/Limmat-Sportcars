@@ -51,7 +51,7 @@ const CARS = [
   {
     id: 'mclaren720', brand: 'McLaren', model: '720S', type: 'Supersportwagen', name: 'McLaren 720S',
     spec: '720 PS · V8 Biturbo · Mittelmotor',
-    prices: null,
+    prices: { '3h': 450, '6h': 750, '12h': 1300, '24h': 1900, '48h': 2700, week: 2400 },
     images: ['assets/fahrzeuge/mclaren-720s-1.jpg', 'assets/fahrzeuge/mclaren-720s-2.jpg', 'assets/fahrzeuge/mclaren-720s-3.jpg', 'assets/fahrzeuge/mclaren-720s-4.jpg', 'assets/fahrzeuge/mclaren-720s-5.jpg', 'assets/fahrzeuge/mclaren-720s-6.jpg'],
   },
   {

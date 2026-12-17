@@ -17,12 +17,17 @@
   /* ---------- Texte ---------- */
   document.title = `${car.name} mieten — Limmat Sportcars`;
   $('meta[name="description"]').setAttribute('content',
-    `${car.name} mieten in Spreitenbach bei Zürich: ab ${chf(car.prices['3h'])} für 3 Stunden. Ohne Kaution, Kilometer unbegrenzt, ab 18 Jahren.`);
+    `${car.name} mieten in Spreitenbach bei Zürich: ${car.prices ? `ab ${chf(car.prices['3h'])} für 3 Stunden` : 'Preis auf Anfrage'}. Ohne Kaution, Kilometer unbegrenzt, ab 18 Jahren.`);
   $('#crumbName').textContent = car.name;
   $('#carTag').textContent = `${car.type === 'SUV' ? 'SUV · ' : ''}${car.brand}`;
   $('#carName').textContent = car.name;
   $('#carSpec').textContent = car.spec;
-  $('#carFrom').textContent = chf(car.prices['3h']);
+  if (car.prices) {
+    $('#carFrom').textContent = chf(car.prices['3h']);
+  } else {
+    $('.info-panel__from span').textContent = 'Preis';
+    $('#carFrom').textContent = 'auf Anfrage';
+  }
 
   /* ---------- Galerie ---------- */
   const main = $('#galleryImg');
@@ -69,28 +74,41 @@
   });
   btns[0].classList.add('is-active');
   count.textContent = `1 / ${car.images.length}`;
+  // nur ein Bild (z.B. Platzhalter): keine Pfeile, Zähler und Vorschaubilder
+  if (car.images.length < 2) {
+    [$('#galleryPrev'), $('#galleryNext'), count, thumbs].forEach((el) => { el.hidden = true; });
+  }
 
   /* ---------- Preise / Mietdauer ---------- */
   const list = $('#priceList');
-  list.innerHTML = DURATIONS.map((d) =>
-    `<button type="button" role="radio" data-dur="${d.key}"><span>${durText(d.key)}</span><strong>${chf(car.prices[d.key])}</strong></button>`).join('');
+  if (!car.prices) {
+    // Preis auf Anfrage: keine Preisliste, direkt anfragen
+    list.hidden = true;
+    list.previousElementSibling.hidden = true;
+    $('#carCta').href = `index.html?auto=${car.id}#kontakt`;
+    $('#carCta').textContent = 'Preis anfragen';
+    $('#carWa').href = waLink(`Hallo Limmat Sportcars, ich interessiere mich für den ${car.name}. Was kostet er und ist er verfügbar?`);
+  } else {
+    list.innerHTML = DURATIONS.map((d) =>
+      `<button type="button" role="radio" data-dur="${d.key}"><span>${durText(d.key)}</span><strong>${chf(car.prices[d.key])}</strong></button>`).join('');
 
-  function setDur(k) {
-    dur = k;
-    $$('button', list).forEach((b) => {
-      const on = b.dataset.dur === k;
-      b.classList.toggle('is-active', on);
-      b.setAttribute('aria-checked', on);
+    function setDur(k) {
+      dur = k;
+      $$('button', list).forEach((b) => {
+        const on = b.dataset.dur === k;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on);
+      });
+      $('#carCta').href = `index.html?auto=${car.id}&dauer=${k}#kontakt`;
+      $('#carCta').textContent = `Anfragen · ${chf(car.prices[k])}`;
+      $('#carWa').href = waLink(`Hallo Limmat Sportcars, ich möchte den ${car.name} mieten (${durText(k)}, ${chf(car.prices[k])}). Ist er verfügbar?`);
+    }
+    list.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (b) setDur(b.dataset.dur);
     });
-    $('#carCta').href = `index.html?auto=${car.id}&dauer=${k}#kontakt`;
-    $('#carCta').textContent = `Anfragen · ${chf(car.prices[k])}`;
-    $('#carWa').href = waLink(`Hallo Limmat Sportcars, ich möchte den ${car.name} mieten (${durText(k)}, ${chf(car.prices[k])}). Ist er verfügbar?`);
+    setDur(dur);
   }
-  list.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (b) setDur(b.dataset.dur);
-  });
-  setDur(dur);
 
   /* ---------- Fahrzeugdaten: Tachos ---------- */
   const spec = SPECS[car.id];

@@ -5,7 +5,10 @@
 const PHONE_WA = '41764739585';
 const EMAIL = 'info@limmat-sportcars.ch';
 const CDN = 'https://www.limmat-sportcars.ch/cdn/shop/files/';
-const img = (file, w = 900) => `${CDN}${file}${file.includes('?') ? '&' : '?'}width=${w}`;
+// Bilder aus dem Shop (CDN) oder lokal aus assets/
+const img = (file, w = 900) => (file.startsWith('assets/') ? file : `${CDN}${file}${file.includes('?') ? '&' : '?'}width=${w}`);
+// Platzhalter, bis Fotos da sind
+const NO_PHOTO = ['assets/fragezeichen.svg'];
 
 const DURATIONS = [
   { key: '3h', label: '3 Std.' },
@@ -18,13 +21,20 @@ const DURATIONS = [
 
 const TYPES = ['SUV', 'Supersportwagen', 'Sportwagen'];
 
-/* images: erstes Bild = Titelbild (Aussenansicht), danach weitere Aussen-, dann Innenaufnahmen */
+/* images: erstes Bild = Titelbild (Aussenansicht), danach weitere Aussen-, dann Innenaufnahmen.
+   prices: null = «Preis auf Anfrage» (nicht im Preisrechner) */
 const CARS = [
   {
     id: 'huracan', brand: 'Lamborghini', model: 'Huracán', type: 'Supersportwagen', name: 'Lamborghini Huracán',
     spec: 'V10 Saugmotor · Mittelmotor',
     prices: { '3h': 450, '6h': 750, '12h': 1200, '24h': 1800, '48h': 2500, week: 2400 },
     images: ['DesignohneTitel_2_b98c2d23-f60e-49a6-95c8-465f52f4f975.png?v=1781161709', 'DesignohneTitel_1_76ced94f-06f6-452e-89bb-4a3bcbadcede.png?v=1781161702', 'DSC5416.jpg?v=1763497606', 'DSC5422.jpg?v=1763497606'],
+  },
+  {
+    id: 'huracanspyder', brand: 'Lamborghini', model: 'Huracán Spyder', type: 'Supersportwagen', name: 'Lamborghini Huracán Spyder',
+    spec: 'V10 Saugmotor · Cabrio',
+    prices: null,
+    images: NO_PHOTO,
   },
   {
     id: 'urus', brand: 'Lamborghini', model: 'Urus Novitec', type: 'SUV', name: 'Lamborghini Urus Novitec',
@@ -39,10 +49,34 @@ const CARS = [
     images: ['46_7b588645-18b5-43df-88ce-8ac8b80e7737.png?v=1789215509', '44_b107e8fc-5d83-469f-8791-72e2cb59a690.png?v=1789215509', 'DSC3393.jpg?v=1756422803', 'DSC3395.jpg?v=1756422880'],
   },
   {
+    id: 'r8', brand: 'Audi', model: 'R8 V10+ Coupé', type: 'Supersportwagen', name: 'Audi R8 V10+ Coupé',
+    spec: 'V10 Saugmotor · quattro · Mittelmotor',
+    prices: null,
+    images: NO_PHOTO,
+  },
+  {
+    id: 'r8spyder', brand: 'Audi', model: 'R8 V10+ Spyder', type: 'Supersportwagen', name: 'Audi R8 V10+ Spyder',
+    spec: 'V10 Saugmotor · quattro · Cabrio',
+    prices: null,
+    images: NO_PHOTO,
+  },
+  {
     id: 'g63', brand: 'Mercedes', model: 'G63 AMG Brabus', type: 'SUV', name: 'Mercedes G63 AMG Brabus',
     spec: 'V8 Biturbo · 4MATIC · Brabus',
     prices: { '3h': 380, '6h': 580, '12h': 880, '24h': 1380, '48h': 2180, week: 1580 },
     images: ['DesignohneTitel_32.png?v=1789216381', '38_84e53b62-910a-45a2-8fba-4ecae3b0afd5.png?v=1789213983', '42_47b6191d-875d-445a-b739-93d31124c3db.png?v=1789214153', '41_b5b4085f-212f-4d25-bf8d-5bb3701dedce.png?v=1789214153', '35_f75a89dd-7bda-4a65-b7fa-76c13be4ee5f.png?v=1789213983', '36_977f0b98-a25a-4e17-b571-3068b5c85080.png?v=1789213984', '37_112d3112-92d3-4f17-a900-e7d82e0f0b83.png?v=1789213983', '40_afb71edb-cfd5-49c4-8133-b509d09d2557.png?v=1789214153', '43_59e6c312-1c61-462b-8fc2-f7e8041fbd29.png?v=1789214153'],
+  },
+  {
+    id: 'm5', brand: 'BMW', model: 'M5', type: 'Sportwagen', name: 'BMW M5',
+    spec: 'V8 Biturbo · ohne OPF',
+    prices: null,
+    images: NO_PHOTO,
+  },
+  {
+    id: 'cls63', brand: 'Mercedes', model: 'CLS63 S AMG', type: 'Sportwagen', name: 'Mercedes CLS63 S AMG',
+    spec: 'V8 Biturbo · AMG',
+    prices: null,
+    images: NO_PHOTO,
   },
   {
     id: 'rs6', brand: 'Audi', model: 'RS6', type: 'Sportwagen', name: 'Audi RS6',
@@ -61,6 +95,12 @@ const CARS = [
     spec: 'Cabrio · Grail Auspuffanlage',
     prices: { '3h': 200, '6h': 350, '12h': 520, '24h': 690, '48h': 1190, week: 999 },
     images: ['26_7ff4477f-83b8-4391-9be6-c502ed710fdb.png?v=1781162635', '27_a766533f-cc19-48a1-a5af-476965638f56.png?v=1781162636', '25_a2aa8e88-78b2-4c07-b8c1-ccdc8af00653.png?v=1781162636', '28_ebc1243a-c677-46b6-9572-7b0e9f04e00c.png?v=1781162636', '30_71949470-1f5b-4f24-a901-d716e859eee5.png?v=1781162732', '29_b8f0cef0-8252-473b-be4f-1f8129661ce1.png?v=1781162734'],
+  },
+  {
+    id: 'rs3', brand: 'Audi', model: 'RS3', type: 'Sportwagen', name: 'Audi RS3',
+    spec: '5-Zylinder Turbo · quattro',
+    prices: { '3h': 150, '6h': 250, '12h': 350, '24h': 500, '48h': 800, week: 700 },
+    images: NO_PHOTO,
   },
 ];
 
@@ -111,7 +151,9 @@ function carCard(car) {
       <h3 class="car__name"><a href="${carUrl(car)}" class="car__link">${car.name}</a></h3>
       <p class="car__spec">${car.spec}</p>
       <div class="car__foot">
-        <div><span class="car__from">ab / 3 h</span><strong class="car__price">${chf(car.prices['3h'])}</strong></div>
+        <div>${car.prices
+          ? `<span class="car__from">ab / 3 h</span><strong class="car__price">${chf(car.prices['3h'])}</strong>`
+          : '<span class="car__from">Preis</span><strong class="car__price">auf Anfrage</strong>'}</div>
         <a class="car__wa" href="${waLink(`Hallo Limmat Sportcars, ich interessiere mich für den ${car.name}.`)}" target="_blank" rel="noopener" aria-label="${car.name} per WhatsApp anfragen">${WA_ICON}</a>
       </div>
     </div>`;
@@ -150,4 +192,5 @@ const SPECS = {
   rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
   m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
+  rs3:     { accel: 3.8, ps: 400, vmax: 250, nm: 500, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
 };

@@ -100,7 +100,7 @@ const CARS = [
     id: 'rs3', brand: 'Audi', model: 'RS3', type: 'Sportwagen', name: 'Audi RS3',
     spec: '5-Zylinder Turbo · quattro',
     prices: { '3h': 150, '6h': 250, '12h': 350, '24h': 500, '48h': 800, week: 700 },
-    images: NO_PHOTO,
+    images: ['DesignohneTitel_3.png?v=1775681701', '4_b40835f5-b0cf-4d70-860d-09e1612f8d1d.jpg?v=1775681701', '5_a282b234-ea7b-431d-a0b3-c2392e276197.jpg?v=1775681701', '6.jpg?v=1775681701'],
   },
 ];
 
@@ -192,5 +192,5 @@ const SPECS = {
   rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
   m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
-  rs3:     { accel: 3.8, ps: 400, vmax: 250, nm: 500, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
+  rs3:     { accel: 4.1, ps: 400, vmax: 250, nm: 480, engine: '2.5 L R5', engineNote: 'Turbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
 };

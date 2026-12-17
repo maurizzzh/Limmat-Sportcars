@@ -127,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <li><a href="${carUrl(c)}">
                 <img src="${img(c.images[0], 300)}" alt="" loading="lazy">
                 <div><strong>${c.name}</strong><span>${SPECS[c.id].ps} PS${awd(c.id) ? ' · Allrad' : ''}</span></div>
-                <p class="winter-list__price">${wasHTML(c, '24h')}<em>${chf(c.prices['24h'])}</em></p>
+                <p class="winter-list__price"><small class="winter-list__dur">24 h${wasHTML(c, '24h')}</small><em>${chf(c.prices['24h'])}</em></p>
               </a></li>`).join('')}
           </ul>
         </div>

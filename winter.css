@@ -90,7 +90,7 @@
 a.winter-badge:hover { border-color: var(--accent); }
 
 /* ---------- Winteraktion: Preise ---------- */
-.was { margin-right: 8px; font-size: .78em; font-weight: 600; font-style: normal; color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255, 120, 110, .9); text-decoration-thickness: 2px; white-space: nowrap; }
+.was { margin-right: 8px; font-size: .78em; font-weight: 600; font-style: normal; color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255, 120, 110, .9); text-decoration-thickness: 1px; white-space: nowrap; }
 .car__deal {
   display: flex; align-items: center; flex-wrap: nowrap; gap: .8em; margin: 14px 0 0; padding: 0 1em; height: 4.2em;
   border-radius: 8px; white-space: nowrap; font-size: clamp(7px, 2.55cqw, 10.5px);
@@ -105,9 +105,10 @@ a.winter-badge:hover { border-color: var(--accent); }
 .deal-note { display: flex; align-items: center; gap: 10px; margin: 10px 0 2px; padding: 10px 12px; border-radius: 8px; background: rgba(169, 216, 255, .08); border: 1px solid rgba(169, 216, 255, .25); font-size: 13px; color: var(--text-2); }
 .deal-note svg { flex: none; width: 16px; height: 16px; color: var(--accent); }
 .deal-note b { color: var(--accent); }
-.calc__was { display: block; font-size: 20px; font-weight: 600; color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255, 120, 110, .9); text-decoration-thickness: 2px; }
+.calc__was { display: block; font-size: 20px; font-weight: 600; color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255, 120, 110, .9); text-decoration-thickness: 1px; }
 .winter-list__price { margin: 0; text-align: right; line-height: 1.2; }
-.winter-list__price .was { display: block; margin: 0 0 2px; font-size: 12px; }
+.winter-list__dur { display: block; margin: 0 0 3px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); white-space: nowrap; }
+.winter-list__price .was { margin: 0 0 0 8px; font-size: 12px; letter-spacing: 0; text-transform: none; }
 
 /* ---------- Winter-Special-Sektion (Startseite) ---------- */
 .winter-special {
@@ -119,6 +120,7 @@ a.winter-badge:hover { border-color: var(--accent); }
   border-bottom: 1px solid var(--line);
 }
 .winter-special__grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.winter-special__grid > * { min-width: 0; }
 .winter-special__lead { margin-top: 18px; max-width: 520px; color: var(--text-2); font-size: 17px; }
 .winter-special__ctas { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .winter-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
@@ -138,7 +140,7 @@ a.winter-badge:hover { border-color: var(--accent); }
   .winter-special__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
-  .winter-list a { grid-template-columns: 64px 1fr auto; gap: 12px; }
+  .winter-list a { grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; }
   .winter-list img { width: 64px; height: 46px; }
   .winter-list strong { font-size: 13px; }
   .winter-badge { font-size: 9px; letter-spacing: .12em; }
@@ -164,3 +166,13 @@ a.winter-badge:hover { border-color: var(--accent); }
 @media (max-width: 720px) { .price-list .was { font-size: 12px; margin-right: 6px; } }
 @media (max-width: 400px) { .price-list .was { font-size: 11px; margin-right: 5px; } .price-list button { font-size: 14px; } }
 .winter .car__deal--empty { visibility: hidden; }
+@media (max-width: 400px) {
+  .winter-list a { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 8px 12px 8px 8px; }
+  .winter-list img { width: 48px; height: 38px; }
+  .winter-list strong { font-size: 12px; }
+  .winter-list span { font-size: 10px; letter-spacing: .08em; }
+  .winter-list em { font-size: 14px; }
+  .winter-list__dur { font-size: 10px; letter-spacing: .1em; }
+  .winter-list__price .was { font-size: 11px; margin-left: 6px; }
+  .winter-list__title { letter-spacing: .12em; }
+}

@@ -16,6 +16,10 @@ const WINTER_PRICES = {
   rs6:     { '3h': 280, '6h': 390, '12h': 550,  '24h': 750,  '48h': 1300 },
   m3:      { '3h': 200, '6h': 300, '12h': 450,  '24h': 590,  '48h': 900 },
   m4:      { '3h': 200, '6h': 300, '12h': 450,  '24h': 590,  '48h': 900 },
+  mclaren720: { '3h': 450, '6h': 650, '12h': 1100, '24h': 1500, '48h': 2200 },
+  r8:      { '3h': 380, '6h': 500, '12h': 700,  '24h': 1000, '48h': 1600 },
+  r8spyder: { '3h': 380, '6h': 500, '12h': 700,  '24h': 1000, '48h': 1600 },
+  cls63:   { '3h': 200, '6h': 300, '12h': 450,  '24h': 590,  '48h': 900 },  // greift erst, wenn der CLS Normalpreise hat
 };
 
 // Aktion gültig bis und mit 01.02.2027 — danach gelten automatisch wieder die Normalpreise
@@ -45,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     b.innerHTML = `${FLAKE}Winterfit${awd(id) ? ' · Allrad' : ''}`;
     return b;
   };
-  const saleCars = PROMO_ON ? CARS.filter((c) => WINTER_PRICES[c.id]) : [];
+  const saleCars = PROMO_ON ? CARS.filter((c) => c.prices && WINTER_PRICES[c.id]) : [];
   // grösster Rabatt über alle Aktionspreise (für «bis zu … %»)
   const maxOff = Math.floor(Math.max(0, ...saleCars.flatMap((c) =>
     Object.keys(WINTER_PRICES[c.id]).map((k) => 1 - c.prices[k] / c.regular[k]))) * 100);
@@ -126,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ${saleCars.map((c) => `
               <li><a href="${carUrl(c)}">
                 <img src="${img(c.images[0], 300)}" alt="" loading="lazy">
-                <div><strong>${c.name}</strong><span>${SPECS[c.id].ps} PS${awd(c.id) ? ' · Allrad' : ''}</span></div>
+                <div><strong>${c.name}</strong><span>${SPECS[c.id] ? `${SPECS[c.id].ps} PS${awd(c.id) ? ' · Allrad' : ''}` : c.spec.split(' · ').slice(0, 2).join(' · ')}</span></div>
                 <p class="winter-list__price"><small class="winter-list__dur">24 h${wasHTML(c, '24h')}</small><em>${chf(c.prices['24h'])}</em></p>
               </a></li>`).join('')}
           </ul>
@@ -162,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (car && list) {
     const tag = $('#carTag');
     tag.after(wheelBadge(car.id));
-    if (PROMO_ON && WINTER_PRICES[car.id]) {
+    if (PROMO_ON && car.prices && WINTER_PRICES[car.id]) {
       $$('button[data-dur]', list).forEach((b) => {
         const k = b.dataset.dur;
         if (onSale(car, k)) $('strong', b).insertAdjacentHTML('afterbegin', wasHTML(car, k));

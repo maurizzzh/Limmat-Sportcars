@@ -57,13 +57,13 @@ const CARS = [
   {
     id: 'r8', brand: 'Audi', model: 'R8 V10+ Coupé', type: 'Supersportwagen', name: 'Audi R8 V10+ Coupé',
     spec: 'V10 Saugmotor · quattro · Mittelmotor',
-    prices: null,
+    prices: { '3h': 380, '6h': 580, '12h': 880, '24h': 1380, '48h': 2180, week: 1580 },
     images: ['assets/fahrzeuge/r8-coupe-1.jpg', 'assets/fahrzeuge/r8-coupe-2.jpg', 'assets/fahrzeuge/r8-coupe-3.jpg', 'assets/fahrzeuge/r8-coupe-4.jpg'],
   },
   {
     id: 'r8spyder', brand: 'Audi', model: 'R8 V10+ Spyder', type: 'Supersportwagen', name: 'Audi R8 V10+ Spyder',
     spec: 'V10 Saugmotor · quattro · Cabrio',
-    prices: null,
+    prices: { '3h': 380, '6h': 580, '12h': 880, '24h': 1380, '48h': 2180, week: 1580 },
     images: NO_PHOTO,
   },
   {

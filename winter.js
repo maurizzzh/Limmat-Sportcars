@@ -25,10 +25,11 @@ const PROMO_ON = Date.now() <= PROMO_END.getTime();
 
 // Normale Preise merken, Aktionspreise aktiv setzen
 CARS.forEach((c) => {
+  if (!c.prices) return; // Preis auf Anfrage
   c.regular = { ...c.prices };
   if (PROMO_ON) Object.assign(c.prices, WINTER_PRICES[c.id] || {});
 });
-const onSale = (car, k) => car.regular[k] !== car.prices[k];
+const onSale = (car, k) => !!car.prices && car.regular[k] !== car.prices[k];
 const wasHTML = (car, k) => (onSale(car, k) ? `<s class="was">${chf(car.regular[k])}</s>` : '');
 
 document.documentElement.classList.add('winter');
@@ -61,6 +62,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const p = document.createElement('p');
       p.className = 'car__deal';
       p.innerHTML = `<span>${FLAKE}Winteraktion · 24 h</span><s class="was">${car.regular['24h'].toLocaleString('de-CH').replace(/[’\u2019]/g, "'")}</s><b>${chf(car.prices['24h'])}</b>`;
+      $('.car__foot', el).before(p);
+    } else if (PROMO_ON) {
+      // ohne Aktionspreis: leere Zeile, damit alle Karten gleich hoch sind
+      const p = document.createElement('p');
+      p.className = 'car__deal car__deal--empty';
+      p.setAttribute('aria-hidden', 'true');
       $('.car__foot', el).before(p);
     }
   });

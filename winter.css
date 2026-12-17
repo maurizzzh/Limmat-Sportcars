@@ -163,3 +163,4 @@ a.winter-badge:hover { border-color: var(--accent); }
 .price-list button:has(.was) > span { white-space: nowrap; }
 @media (max-width: 720px) { .price-list .was { font-size: 12px; margin-right: 6px; } }
 @media (max-width: 400px) { .price-list .was { font-size: 11px; margin-right: 5px; } .price-list button { font-size: 14px; } }
+.winter .car__deal--empty { visibility: hidden; }

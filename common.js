@@ -49,6 +49,12 @@ const CARS = [
     images: ['46_7b588645-18b5-43df-88ce-8ac8b80e7737.png?v=1789215509', '44_b107e8fc-5d83-469f-8791-72e2cb59a690.png?v=1789215509', 'DSC3393.jpg?v=1756422803', 'DSC3395.jpg?v=1756422880'],
   },
   {
+    id: 'mclaren720', brand: 'McLaren', model: '720S', type: 'Supersportwagen', name: 'McLaren 720S',
+    spec: '720 PS · V8 Biturbo · Mittelmotor',
+    prices: null,
+    images: ['assets/fahrzeuge/mclaren-720s-1.jpg', 'assets/fahrzeuge/mclaren-720s-2.jpg', 'assets/fahrzeuge/mclaren-720s-3.jpg', 'assets/fahrzeuge/mclaren-720s-4.jpg', 'assets/fahrzeuge/mclaren-720s-5.jpg', 'assets/fahrzeuge/mclaren-720s-6.jpg'],
+  },
+  {
     id: 'r8', brand: 'Audi', model: 'R8 V10+ Coupé', type: 'Supersportwagen', name: 'Audi R8 V10+ Coupé',
     spec: 'V10 Saugmotor · quattro · Mittelmotor',
     prices: null,
@@ -189,6 +195,7 @@ const SPECS = {
   urus:    { accel: 3.6, ps: 650, vmax: 305, nm: 850, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'Permanent', seats: 5 },
   mclaren: { accel: 3.2, ps: 570, vmax: 328, nm: 600, engine: '3.8 L V8', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 2 },
   g63:     { accel: 4.5, ps: 585, vmax: 220, nm: 850, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: '4MATIC', seats: 5 },
+  mclaren720: { accel: 2.9, ps: 720, vmax: 341, nm: 770, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 2 },
   rs6:     { accel: 3.6, ps: 600, vmax: 250, nm: 800, engine: '4.0 L V8', engineNote: 'Biturbo', drive: 'Allrad', driveNote: 'quattro', seats: 5 },
   m3:      { accel: 4.0, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 5 },
   m4:      { accel: 4.3, ps: 450, vmax: 250, nm: 550, engine: '3.0 L R6', engineNote: 'Biturbo', drive: 'Heck', driveNote: 'Hinterrad', seats: 4 },
